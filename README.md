@@ -13,7 +13,8 @@
   <a href="https://github.com/elpideus/graveyard-keeper-controller-fix/releases/latest"><b>Download</b></a> ·
   <a href="#on-android-droiddeck">Android</a> ·
   <a href="#on-desktop-linux">Desktop Linux</a> ·
-  <a href="#how-it-works">How it works</a>
+  <a href="#how-it-works">How it works</a> ·
+  <a href="https://github.com/elpideus/graveyard-keeper-ultrawide-fix">Ultrawide Fix</a>
 </p>
 
 <p align="center">
@@ -48,6 +49,11 @@ python3 controller_fix.py install "/path/to/Graveyard Keeper"
 ```
 
 `uninstall` instead of `install` puts everything back.
+
+## Stretched interface on a wide screen too?
+
+That's the sister project: **[Graveyard Keeper Ultrawide Fix](https://github.com/elpideus/graveyard-keeper-ultrawide-fix)**. The two work together, and on
+Android the **GKFixes** app from [its releases](https://github.com/elpideus/graveyard-keeper-ultrawide-fix/releases/latest) installs both, so you don't need two apps.
 
 ## How it works
 
