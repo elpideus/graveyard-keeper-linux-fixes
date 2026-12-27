@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="GPL-3.0-or-later" src="https://img.shields.io/badge/licence-GPL--3.0--or--later-blue?style=for-the-badge"></a>
-  <a href="https://github.com/elpideus/graveyard-keeper-linux-fixes/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/elpideus/graveyard-keeper-linux-fixes?style=for-the-badge"></a>
+  <a href="https://github.com/elpideus/graveyard-keeper-linux-fixes/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/elpideus/graveyard-keeper-linux-fixes?style=for-the-badge&label=release"></a>
 </p>
 
 ---
