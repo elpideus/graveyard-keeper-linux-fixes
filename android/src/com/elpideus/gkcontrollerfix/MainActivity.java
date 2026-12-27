@@ -17,7 +17,6 @@ import android.widget.TextView;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -56,8 +55,8 @@ public class MainActivity extends Activity {
                 + "3. Tap Install.\n\nRun Install again after a game update.");
         box.addView(help);
         button(box, "Grant access", this::pick);
-        button(box, "Install", () -> apply(1));
-        button(box, "Uninstall", () -> apply(0));
+        button(box, "Install", () -> apply(Patcher.FIXED));
+        button(box, "Uninstall", () -> apply(Patcher.ORIGINAL));
         update = new Button(this);
         update.setVisibility(View.GONE);
         update.setOnClickListener(v -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(Updates.PAGE))));
@@ -184,12 +183,13 @@ public class MainActivity extends Activity {
         }
         if (count != 1) return "Expected the setting once, found it " + count
                 + " times. The game may have been updated; nothing was changed.";
-        if (hit.value == wanted) return wanted == 1 ? "The fix is already installed." : "The fix is not installed.";
-        ByteBuffer value = ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(0, wanted);
+        boolean install = wanted == Patcher.FIXED;
+        if (hit.state == wanted) return install ? "The fix is already installed." : "The fix is not installed.";
+        ByteBuffer value = ByteBuffer.wrap(Patcher.bytes(Patcher.STATES[wanted]));
         try (ParcelFileDescriptor fd = getContentResolver().openFileDescriptor(file, "rw");
              FileOutputStream out = new FileOutputStream(fd.getFileDescriptor())) {
             out.getChannel().write(value, hit.offset);
         }
-        return wanted == 1 ? "Installed. Start the game." : "Removed. The game is as it was.";
+        return install ? "Installed. Start the game." : "Removed. The game is as it was.";
     }
 }

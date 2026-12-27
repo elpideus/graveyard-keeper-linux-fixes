@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Graveyard Keeper (native Linux) controller fix.
 
-Turns on the input library's (Rewired) own "Always use Unity input" setting in your
-copy of the game. Changes one byte, keeps a backup, contains no game files.
+Switches the game's input library (Rewired) to read controllers through SDL2, one of
+its own settings. Changes a few bytes, keeps a backup, contains no game files.
 
     python3 controller_fix.py install [game folder]
     python3 controller_fix.py uninstall [game folder]
@@ -16,10 +16,13 @@ import sys
 DATA = "Graveyard Keeper_Data"
 SUFFIX = ".padfix-backup"
 # Rewired InputManager as serialized: empty name, "don't destroy on load", update loop,
-# [always use Unity input], 7 per-platform input sources, then XInput / native mouse /
-# enhanced devices all on.
+# [always use Unity input, Windows source, macOS source, Linux source], 4 more sources,
+# then XInput / native mouse / enhanced devices all on.
 BEFORE = struct.pack("<3i", 0, 1, 1)
-AFTER = struct.pack("<10i", 0, 0, 0, 0, 0, 0, 0, 1, 1, 1)
+AFTER = struct.pack("<7i", 0, 0, 0, 0, 1, 1, 1)
+ORIGINAL = (0, 0, 0, 0)   # Linux source "Native"
+OLD_FIX = (1, 0, 0, 0)    # version 1.0.0: Unity input
+FIXED = (0, 0, 0, 10)     # Linux source "SDL2"
 
 
 def candidates(given):
@@ -56,18 +59,18 @@ def find_game(given):
 
 
 def find_setting(data_dir):
-    """Returns [(file, offset of the flag, current value)]."""
+    """Returns [(file, offset of the settings, current values)]."""
     hits = []
     for name in sorted(os.listdir(data_dir)):
         if not (name.startswith("level") or name.endswith(".assets")) or name.endswith(SUFFIX):
             continue
         with open(os.path.join(data_dir, name), "rb") as handle:
             blob = handle.read()
-        for flag in (0, 1):
-            pattern = BEFORE + struct.pack("<i", flag) + AFTER
+        for state in (ORIGINAL, OLD_FIX, FIXED):
+            pattern = BEFORE + struct.pack("<4i", *state) + AFTER
             start = blob.find(pattern)
             while start >= 0:
-                hits.append((os.path.join(data_dir, name), start + len(BEFORE), flag))
+                hits.append((os.path.join(data_dir, name), start + len(BEFORE), state))
                 start = blob.find(pattern, start + 1)
     return hits
 
@@ -82,16 +85,16 @@ def main():
     if len(hits) != 1:
         sys.exit("Expected the setting once, found it %d times. The game may have been "
                  "updated; nothing was changed." % len(hits))
-    path, offset, flag = hits[0]
-    wanted = 0 if uninstall else 1
-    if flag == wanted:
+    path, offset, state = hits[0]
+    wanted = ORIGINAL if uninstall else FIXED
+    if state == wanted:
         print("Nothing to do: the fix is %s." % ("not installed" if uninstall else "already installed"))
         return
-    if not uninstall:
+    if state == ORIGINAL:
         shutil.copy2(path, path + SUFFIX)
     with open(path, "r+b") as handle:
         handle.seek(offset)
-        handle.write(struct.pack("<i", wanted))
+        handle.write(struct.pack("<4i", *wanted))
     print("%s: %s" % ("Removed" if uninstall else "Installed", path))
 
 

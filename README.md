@@ -51,25 +51,32 @@ python3 controller_fix.py install "/path/to/Graveyard Keeper"
 
 ## How it works
 
-Graveyard Keeper reads controllers with a library called Rewired. Rewired has its own option,
-"Always use Unity input", which is off in this game. This turns it on: **one byte** in
-`Graveyard Keeper_Data/level2`. No mod loader, and no game files are shipped.
+Graveyard Keeper reads controllers with a library called Rewired, which can get them from several
+places. On Linux the game uses Rewired's "Native" source. This switches it to **SDL2**, an option
+Rewired already ships with, by changing a few bytes in `Graveyard Keeper_Data/level2`. No mod loader,
+and no game files are shipped.
 
-A game update or "Verify integrity of game files" puts the old byte back, so just install again.
+A game update or "Verify integrity of game files" puts the old setting back, so just install again.
 If the setting can't be found exactly once, nothing is changed.
+
+## Upgrading from 1.0.0
+
+1.0.0 switched the game to Unity's input instead, which gave some pads the wrong buttons (for example
+an Xbox Wireless Controller over Bluetooth). Install the new version over it: run **Install** again.
+On Android, install the new APK first.
 
 ## Good to know
 
 - Only for the native Linux version. Windows and Proton don't have this problem.
-- Tested with Steam Input off on a desktop Linux PC (Xbox Wireless Controller) and on an Android phone
-  with DroidDeck 0.9.0 (Razer Kishi V3 Pro). Not tested on Steam Deck or non-Steam copies.
+- Tested with Steam Input off on a desktop Linux PC (Xbox Wireless Controller over Bluetooth).
+  Not tested on Steam Deck or non-Steam copies.
 - The access you grant on Android lets the app read and change most of DroidDeck's files.
-  It only edits that one byte. It goes online only to ask GitHub whether there's a new release.
+  It only edits those bytes. It goes online only to ask GitHub whether there's a new release.
 
 ## Building
 
 ```bash
-VERSION=1.0.0 sh android/build.sh
+VERSION=1.1.0 sh android/build.sh
 ```
 
 Needs a JDK and the Android SDK (platform 36, build-tools 36.0.0). Pushing a `v*` tag builds, signs and
