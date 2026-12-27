@@ -68,7 +68,8 @@ On Android, install the new APK first.
 ## Good to know
 
 - Only for the native Linux version. Windows and Proton don't have this problem.
-- Tested with Steam Input off on a desktop Linux PC (Xbox Wireless Controller over Bluetooth).
+- Tested with Steam Input off on a desktop Linux PC (Xbox Wireless Controller over Bluetooth)
+  and on an Android phone with DroidDeck (Razer Kishi V3 Pro).
   Not tested on Steam Deck or non-Steam copies.
 - The access you grant on Android lets the app read and change most of DroidDeck's files.
   It only edits those bytes. It goes online only to ask GitHub whether there's a new release.
