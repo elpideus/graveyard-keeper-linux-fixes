@@ -30,10 +30,10 @@ jobs:
           version=0.0.0
           if [ "$GITHUB_REF_TYPE" = tag ]; then version="${GITHUB_REF_NAME#v}"; fi
           VERSION="$version" sh android/build.sh
-          mkdir -p dist/GKControllerFix
-          cp android/build/aligned.apk "dist/GKControllerFix-$version.apk"
-          cp linux/controller_fix.py linux/README.txt dist/GKControllerFix/
-          (cd dist && zip -qr "GKControllerFix-Linux-$version.zip" GKControllerFix && rm -r GKControllerFix)
+          mkdir -p dist/GKLinuxFixes
+          cp android/build/aligned.apk "dist/GKLinuxFixes-$version.apk"
+          cp linux/*.py linux/README.txt patch/Assembly-CSharp.gkw patch/GkWide.dll dist/GKLinuxFixes/
+          (cd dist && zip -qr "GKLinuxFixes-Linux-$version.zip" GKLinuxFixes && rm -r GKLinuxFixes)
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: unsigned

@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Finds Rewired's input source settings in a Unity data file. Same rule as controller_fix.py. */
-final class Patcher {
+final class PadPatcher {
     /** {always use Unity input, Windows source, macOS source, Linux source} */
     static final int[][] STATES = {
             {0, 0, 0, 0},   // the game as shipped: Linux source "Native"

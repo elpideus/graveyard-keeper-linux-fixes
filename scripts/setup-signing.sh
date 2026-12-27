@@ -4,13 +4,13 @@
 # Keep ~/.local/share/gk-controller-fix-signing/release.jks and its password: without them,
 # users cannot update the app over the old one.
 set -e
-REPO=elpideus/graveyard-keeper-controller-fix
+REPO=elpideus/graveyard-keeper-linux-fixes
 DIR="$HOME/.local/share/gk-controller-fix-signing"; KEY="$DIR/release.jks"
 mkdir -p "$DIR"; chmod 700 "$DIR"
 printf 'Signing password (at least 6 characters): '; stty -echo; read -r PASS; stty echo; echo
 export PASS
 [ -f "$KEY" ] || keytool -genkeypair -keystore "$KEY" -storetype PKCS12 -storepass:env PASS \
-    -alias gkfix -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=GK Controller Fix"
+    -alias gkfix -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=GK Linux Fixes"
 keytool -list -keystore "$KEY" -storepass:env PASS -alias gkfix >/dev/null
 base64 -w0 "$KEY" | gh secret set ANDROID_KEYSTORE_BASE64 --repo "$REPO" --env release
 printf '%s' "$PASS" | gh secret set ANDROID_KEYSTORE_PASSWORD --repo "$REPO" --env release

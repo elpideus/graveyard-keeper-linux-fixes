@@ -4,7 +4,7 @@
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
     <!-- only used to ask GitHub whether there is a newer release -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <application android:label="GK Controller Fix" android:icon="@mipmap/ic_launcher" android:theme="@android:style/Theme.DeviceDefault">
+    <application android:label="GK Linux Fixes" android:icon="@mipmap/ic_launcher" android:theme="@android:style/Theme.DeviceDefault">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

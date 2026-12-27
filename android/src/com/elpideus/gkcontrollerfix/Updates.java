@@ -10,14 +10,14 @@ import java.util.regex.Pattern;
 
 /** Asks GitHub for the newest release. Sends nothing about the user or the game. */
 final class Updates {
-    private static final String REPO = "elpideus/graveyard-keeper-controller-fix";
+    private static final String REPO = "elpideus/graveyard-keeper-linux-fixes";
     static final String PAGE = "https://github.com/" + REPO + "/releases/latest";
 
     static String latest() throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL("https://api.github.com/repos/" + REPO + "/releases/latest").openConnection();
         c.setConnectTimeout(10_000);
         c.setReadTimeout(10_000);
-        c.setRequestProperty("User-Agent", "GKControllerFix");
+        c.setRequestProperty("User-Agent", "GKLinuxFixes");
         try (InputStream in = c.getInputStream()) {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] buf = new byte[4096];

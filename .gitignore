@@ -4,3 +4,4 @@ __pycache__/
 *.jks
 *.keystore
 *.apk
+tools/out/
