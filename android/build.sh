@@ -17,6 +17,7 @@ if [ -d res ]; then "$T/aapt2" compile --dir res -o build/res.zip; RES=build/res
 (cd build && zip -q unsigned.apk classes.dex)
 "$T/zipalign" -f 4 build/unsigned.apk build/aligned.apk
 KEY="$HOME/.android/debug.keystore"
+mkdir -p "$HOME/.android"
 [ -f "$KEY" ] || keytool -genkeypair -keystore "$KEY" -storepass android -keypass android \
     -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug"
 "$T/apksigner" sign --ks "$KEY" --ks-pass pass:android --out build/GKControllerFix.apk build/aligned.apk
